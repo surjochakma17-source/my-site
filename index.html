@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Morgan - Product Designer & Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --navy-dark: #0f172a;
+            --navy-medium: #1e293b;
+            --navy-light: #334155;
+            --cream: #f1f5f9;
+            --accent: #3b82f6;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--navy-dark);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            padding-bottom: 4px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+        }
+
+        .hero-text {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card {
+            background-color: var(--navy-medium);
+            border: 1px solid var(--navy-light);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.1);
+        }
+
+        .skill-tag {
+            background-color: var(--navy-light);
+            color: var(--cream);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background-color: var(--accent);
+            color: var(--navy-dark);
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--navy-light), transparent);
+            margin: 4rem 0;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--navy-light);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 12px;
+            border: 3px solid var(--accent);
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-input {
+            background-color: var(--navy-medium);
+            border: 1px solid var(--navy-light);
+            color: var(--text-primary);
+            padding: 0.875rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-submit {
+            background-color: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .form-submit:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-submit:active {
+            transform: translateY(0);
+        }
+
+        .form-message {
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        .form-message.success {
+            background-color: rgba(34, 197, 94, 0.15);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            display: block;
+        }
+
+        .form-message.error {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            display: block;
+        }
+
+        .form-container {
+            background-color: var(--navy-medium);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--navy-light);
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .profile-image {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-opacity-80" style="background-color: rgba(15, 23, 42, 0.8);">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold" style="color: var(--accent);">AM</div>
+            <div class="hidden md:flex gap-8">
+                <!-- <CHANGE> Added Home link and updated nav structure -->
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+                <a href="#work" class="nav-link" data-section="work">Work</a>
+                <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+            </div>
+            <button class="md:hidden" onclick="toggleMobileMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-4xl mx-auto text-center hero-text">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Crafting Digital <span style="color: var(--accent);">Experiences</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8" style="color: var(--text-secondary);">
+                I design and build beautiful, functional digital products that solve real problems.
+            </p>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <a href="#work" class="cta-button">View My Work</a>
+                <a href="#contact" class="px-8 py-3 border-2" style="border-color: var(--accent); color: var(--accent); text-decoration: none; display: inline-block;">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center">
+                    <img src="/placeholder.svg?height=300&width=300" alt="Alex Morgan - Professional Portrait" class="profile-image">
+                </div>
+                <div>
+                    <p class="text-lg leading-relaxed mb-6" style="color: var(--text-secondary);">
+                        I'm a product designer and developer with 5+ years of experience creating digital solutions. My passion lies at the intersection of design and development, where I craft interfaces that are both beautiful and intuitive.
+                    </p>
+                    <p class="text-lg leading-relaxed mb-8" style="color: var(--text-secondary);">
+                        Currently, I work with startups and established companies to bring their visions to life through thoughtful design and clean code.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="p-6" style="background-color: var(--navy-light); border-left: 4px solid var(--accent);">
+                            <h3 class="font-bold mb-2">Design</h3>
+                            <p style="color: var(--text-secondary);">UI/UX Design, Prototyping, Design Systems</p>
+                        </div>
+                        <div class="p-6" style="background-color: var(--navy-light); border-left: 4px solid var(--accent);">
+                            <h3 class="font-bold mb-2">Development</h3>
+                            <p style="color: var(--text-secondary);">Frontend, Full-stack, Web Applications</p>
+                        </div>
+                        <div class="p-6" style="background-color: var(--navy-light); border-left: 4px solid var(--accent);">
+                            <h3 class="font-bold mb-2">Strategy</h3>
+                            <p style="color: var(--text-secondary);">Product Strategy, User Research, Analytics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Work Section -->
+    <section id="work" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12">Featured Work</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="project-card rounded-lg overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br" style="background: linear-gradient(135deg, var(--navy-light), var(--navy-medium));"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">E-Commerce Platform</h3>
+                        <p style="color: var(--text-secondary);" class="mb-4">A modern shopping experience with seamless checkout and personalized recommendations.</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="skill-tag">Design</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card rounded-lg overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br" style="background: linear-gradient(135deg, var(--accent), var(--navy-light));"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Analytics Dashboard</h3>
+                        <p style="color: var(--text-secondary);" class="mb-4">Real-time data visualization tool for business intelligence and decision making.</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="skill-tag">Design</span>
+                            <span class="skill-tag">Vue.js</span>
+                            <span class="skill-tag">D3.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card rounded-lg overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br" style="background: linear-gradient(135deg, var(--navy-medium), var(--accent));"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Mobile App Design</h3>
+                        <p style="color: var(--text-secondary);" class="mb-4">Fitness tracking application with social features and personalized workouts.</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="skill-tag">Design</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Prototyping</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card rounded-lg overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br" style="background: linear-gradient(135deg, var(--navy-light), var(--accent));"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">SaaS Platform</h3>
+                        <p style="color: var(--text-secondary);" class="mb-4">Collaborative project management tool for remote teams with real-time updates.</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="skill-tag">Design</span>
+                            <span class="skill-tag">Next.js</span>
+                            <span class="skill-tag">WebSocket</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12">Skills & Expertise</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--accent);">Design</h3>
+                    <div class="space-y-3">
+                        <div class="skill-tag">UI/UX Design</div>
+                        <div class="skill-tag">Figma</div>
+                        <div class="skill-tag">Design Systems</div>
+                        <div class="skill-tag">Prototyping</div>
+                        <div class="skill-tag">User Research</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--accent);">Frontend</h3>
+                    <div class="space-y-3">
+                        <div class="skill-tag">React</div>
+                        <div class="skill-tag">Next.js</div>
+                        <div class="skill-tag">TypeScript</div>
+                        <div class="skill-tag">Tailwind CSS</div>
+                        <div class="skill-tag">Vue.js</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--accent);">Backend</h3>
+                    <div class="space-y-3">
+                        <div class="skill-tag">Node.js</div>
+                        <div class="skill-tag">Python</div>
+                        <div class="skill-tag">PostgreSQL</div>
+                        <div class="skill-tag">MongoDB</div>
+                        <div class="skill-tag">REST APIs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-4xl font-bold mb-6 text-center">Let's Work Together</h2>
+            <p class="text-xl mb-12 text-center" style="color: var(--text-secondary);">
+                I'm always interested in hearing about new projects and opportunities.
+            </p>
+            
+            <!-- <CHANGE> Improved contact form with professional styling and responsive layout -->
+            <div class="form-container">
+                <form id="contactForm" class="space-y-5">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" id="name" name="name" required class="form-input" placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" required class="form-input" placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" id="subject" name="subject" required class="form-input" placeholder="Project Inquiry">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" name="message" required rows="6" class="form-input" placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="form-submit">Send Message</button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+
+            <div class="border-t mt-12 pt-12" style="border-color: var(--navy-light);">
+                <p class="text-center mb-8" style="color: var(--text-secondary);">Or connect with me on social media</p>
+                <div class="flex gap-4 justify-center mb-12">
+                    <div class="social-icon">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </div>
+                    <div class="social-icon">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.249-.129.597-.129.946v5.441h-3.554s.05-8.736 0-9.646h3.554v1.348c-.009.015-.021.029-.03.042h.03v-.042c.418-.645 1.162-1.571 2.828-1.571 2.065 0 3.613 1.347 3.613 4.253v5.616zM5.337 9.433c-1.144 0-1.915-.758-1.915-1.704 0-.951.77-1.704 1.956-1.704 1.184 0 1.914.753 1.939 1.704 0 .946-.755 1.704-1.98 1.704zm1.581 11.019H3.757V9.806h3.161v10.646zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                        </svg>
+                    </div>
+                    <div class="social-icon">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.953 4.57a10 10 0 002.856-3.51 10.02 10.02 0 01-2.856 1.1 4.96 4.96 0 002.165-2.724c-.951.564-2.005.974-3.127 1.195a4.948 4.948 0 00-8.506 4.513A14.025 14.025 0 011.671 3.149a4.93 4.93 0 001.523 6.574 4.903 4.903 0 01-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.935 4.935 0 01-2.224.084 4.928 4.928 0 004.6 3.419A9.9 9.9 0 010 19.54a13.994 13.994 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center" style="color: var(--text-secondary);">© 2025 Alex Morgan. All rights reserved.</p>
+        </div>
+    </section>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.querySelector('nav');
+            menu.classList.toggle('hidden');
+        }
+
+        <!-- <CHANGE> Added active navigation state tracking -->
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            let currentSection = 'home';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 200) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav();
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a.cta-button, a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            const messageDiv = document.getElementById('formMessage');
+            
+            // Show success message
+            messageDiv.textContent = '✓ Thank you! I\'ll get back to you soon.';
+            messageDiv.classList.remove('error');
+            messageDiv.classList.add('success');
+            
+            // Reset form
+            this.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageDiv.classList.remove('success');
+            }, 5000);
+        });
+
+        // Scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .skill-tag').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
